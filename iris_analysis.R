@@ -38,7 +38,7 @@ head(iris$Species, n=6)
 mean_value1 <- mean(iris$Sepal.Length)
 median_value1 <- median(iris$Sepal.Length)
 x1 <- sort(table(iris$Sepal.Length), decreasing = T)
-mode_value1<- x1[1]
+mode_value1 <- as.numeric(names(x1)[1])
 var_value1 <- var(iris$Sepal.Length)
 sd_value1 <- sd(iris$Sepal.Length)
 min_value1 <- min(iris$Sepal.Length)
@@ -52,7 +52,7 @@ sepal.Length_stats
 mean_value2 <- mean(iris$Sepal.Width)
 median_value2 <- median(iris$Sepal.Width)
 x2 <- sort(table(iris$Sepal.Width), decreasing = T)
-mode_value2 <- x2[1]
+mode_value2 <- as.numeric(names(x2)[1])
 var_value2 <- var(iris$Sepal.Width)
 sd_value2 <- sd(iris$Sepal.Width)
 min_value2 <- min(iris$Sepal.Width)
@@ -66,7 +66,7 @@ sepal.Width_stats
 mean_value3 <- mean(iris$Petal.Length)
 median_value3 <- median(iris$Petal.Length)
 x3 <- sort(table(iris$Petal.Length), decreasing = T)
-mode_value3 <- x3[1]
+mode_value3 <- as.numeric(names(x3)[1])
 var_value3 <- var(iris$Petal.Length)
 sd_value3 <- sd(iris$Petal.Length)
 min_value3 <- min(iris$Petal.Length)
@@ -80,7 +80,7 @@ Petal.Length_stats
 mean_value4 <- mean(iris$Petal.Width)
 median_value4 <- median(iris$Petal.Width)
 x4 <- sort(table(iris$Petal.Width), decreasing = T)
-mode_value4 <- x4[1]
+mode_value4 <- as.numeric(names(x4)[1])
 var_value4 <- var(iris$Petal.Width)
 sd_value4 <- sd(iris$Petal.Width)
 min_value4 <- min(iris$Petal.Width)
@@ -93,7 +93,7 @@ Petal.Width_stats
 #3.3
 #There are 6 scatter plots according to the factorial based formula
 plot1 <- plot(iris$Sepal.Length,iris$Sepal.Width,main="Sepal.Length VS Sepal.Width",xlab="Sepal.Length",ylab="Sepal.Width")
-plot2 <- plot(iris$Petal.Length,iris$Petal.Width,main="Petal.Width VS Petal.Width",xlab="Petal.Lenght",ylab="Petal.Width")
+plot2 <- plot(iris$Petal.Length,iris$Petal.Width,main="Petal.Length VS Petal.Width",xlab="Petal.Length",ylab="Petal.Width")
 plot3 <- plot(iris$Sepal.Length,iris$Petal.Length,main="Sepal.Length VS Petal.Length",xlab="Sepal.Length",ylab="Petal.Length")
 plot4 <- plot(iris$Sepal.Width,iris$Petal.Width,main="Sepal.Width VS Petal.Width",xlab="Sepal.Width",ylab="Petal.Width")
 plot5 <- plot(iris$Sepal.Length,iris$Petal.Width,main="Sepal.Length VS Petal.Width",xlab="Sepal.Length",ylab="Petal.Width")
@@ -120,11 +120,9 @@ shapiro.test(iris$Petal.Width)
 shapiro.test(iris$Petal.Length)
 
 #Part III
-mean.SepalWidth <- mean(iris$Sepal.Width)
-StandardDeviation.SepalWidth <- sd(iris$Sepal.Width)
 mean.SepalWidth
 StandardDeviation.SepalWidth
-# X ~ N(3.057,0.436)
+# Fitted normal model with mean 3.057 and standard deviation 0.436.
 hist(iris$Sepal.Width, freq = FALSE, main = "Normal Curve for Sepal Width", xlab = "Sepal.Width")
 curve(dnorm(x,mean=mean.SepalWidth, sd=StandardDeviation.SepalWidth), add = TRUE, col="red", lwd=3)
 
@@ -151,9 +149,9 @@ plot(iris$Petal.Length,X, xlim = c(1,2), ylim = c(2.0,5.0), main = "Petal Length
 plot(iris$Sepal.Length,X, xlim = c(4.0,5.5), ylim = c(2.7,4.0), main = "Sepal Length Vs X (Cluster)", xlab = "Sepal Length")
 plot(iris$Petal.Width,X, xlim = c(0.0,1.0), ylim = c(2.5,4.5), main = "Petal Width Vs X (Cluster)", xlab = "Petal Width")
 
-subset(iris$Species,iris$Sepal.Length>=1 & iris$Petal.Length<=2,X>=2.0 & X<=5.0)
-subset(iris$Species,iris$Petal.Width>=0.0 & iris$Petal.Width<=1.0,X>=2.5 & X<=4.5)
-subset(iris$Species,iris$Sepal.Length>=4.0 & iris$Sepal.Length<=5.5,X>=2.7 & X<=4.0)
+subset(iris$Species,iris$Petal.Length>=1 & iris$Petal.Length<=2 & X>=2.0 & X<=5.0)
+subset(iris$Species,iris$Petal.Width>=0.0 & iris$Petal.Width<=1.0 & X>=2.5 & X<=4.5)
+subset(iris$Species,iris$Sepal.Length>=4.0 & iris$Sepal.Length<=5.5 & X>=2.7 & X<=4.0)
 
 # 3.7
 # Task 1
@@ -178,7 +176,7 @@ Plus.CI
 Minus.CI <- c(mean_x-(alpha*Stem))
 Minus.CI
 
-#There is a 95% chance that true mean of X lies between 3.127085 and 2.987581.
+# Approximate 95% confidence interval for the mean sepal width.
 
 # Task 2
 S <- subset(iris$Sepal.Width,iris$Species=="setosa")
@@ -202,4 +200,4 @@ P.CI
 M.CI <- c(mean_s-(A*STEM))
 M.CI
 
-#There is a 95% chance that true mean of subset S lies between 3.322931 and 3.533069.
+# Approximate 95% confidence interval for mean sepal width in setosa.
